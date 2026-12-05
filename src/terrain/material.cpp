@@ -21,8 +21,8 @@ constexpr float k_open_high_altitude = 99999.0F;
 // The CC0 grass sets are photographed soil-and-grass (olive-brown on
 // average); a meadow seen from afar is the green of its blades, so the
 // grass layers are tinted toward it (the grass pass covers the near field).
-constexpr glm::vec3 k_meadow_tint{0.62F, 0.95F, 0.42F};
-constexpr glm::vec3 k_alpine_tint{0.6F, 0.85F, 0.45F};
+constexpr glm::vec3 k_meadow_tint{0.45F, 0.88F, 0.27F};
+constexpr glm::vec3 k_alpine_tint{0.52F, 0.86F, 0.36F};
 
 [[nodiscard]] float smoothstep(float e0, float e1, float x) {
     const float t = std::clamp((x - e0) / (e1 - e0), 0.0F, 1.0F);

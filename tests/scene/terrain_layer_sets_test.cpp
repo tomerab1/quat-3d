@@ -70,6 +70,28 @@ TEST(TerrainLayerSets, ManifestTargetsArePlausible) {
     EXPECT_LE(snow["albedo_luminance"].get<double>(), 0.9);
 }
 
+// The soft sets (#192), against the same chart: green grass 0.25, bare soil
+// 0.17, desert sand 0.40; leaf litter has no chart value and is darker than
+// the grass it lies under. Each caps the photograph's colour cast too: the
+// untouched sets average a saturation of 0.57-0.67, a cast the meadow tint
+// then amplified into yellow-olive.
+TEST(TerrainLayerSets, SoftSetsAreCalibratedToTheChart) {
+    const json m = manifest();
+    const auto luminance = [&](const char* set) {
+        const json s = spec_of(m, set);
+        EXPECT_TRUE(s.contains("albedo_luminance")) << set;
+        EXPECT_TRUE(s.contains("max_saturation")) << set;
+        if (s.contains("max_saturation")) EXPECT_LE(s["max_saturation"].get<double>(), 0.5) << set;
+        return s.contains("albedo_luminance") ? s["albedo_luminance"].get<double>() : 0.0;
+    };
+    EXPECT_NEAR(luminance("grass"), 0.25, 0.03);
+    EXPECT_NEAR(luminance("dirt"), 0.17, 0.03);
+    EXPECT_NEAR(luminance("sand"), 0.40, 0.03);
+    const double litter = luminance("forest_floor");
+    EXPECT_GT(litter, 0.0);
+    EXPECT_LT(litter, luminance("grass")) << "leaf litter is darker than green grass";
+}
+
 TEST(TerrainLayerSets, CookedSetsMeetTheirCalibration) {
     const json m = manifest();
     int checked = 0;

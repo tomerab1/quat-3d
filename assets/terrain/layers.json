@@ -23,7 +23,9 @@
       "use": "Terrain layer set \"grass\": Meadow ground: short leafy grass (2 m).",
       "terrain_layer": {
         "set": "grass",
-        "size": 1024
+        "size": 1024,
+        "albedo_luminance": 0.25,
+        "max_saturation": 0.3
       },
       "content_sha256": "9ff7494208072646f7df4d46539f306cd82c5199d7f3be9c692fab2f765c59bb"
     },
@@ -45,7 +47,9 @@
       "use": "Terrain layer set \"dirt\": Bare soil of paths, gullies and painted dirt (2 m).",
       "terrain_layer": {
         "set": "dirt",
-        "size": 1024
+        "size": 1024,
+        "albedo_luminance": 0.17,
+        "max_saturation": 0.45
       },
       "content_sha256": "5e2f476d256ef0eba1727243f9a19a2f45781684e8aaea15ff2ad6107ee9663f"
     },
@@ -116,7 +120,9 @@
       "use": "Terrain layer set \"forest_floor\": Needles, leaves and twigs under trees (2 m).",
       "terrain_layer": {
         "set": "forest_floor",
-        "size": 1024
+        "size": 1024,
+        "albedo_luminance": 0.15,
+        "max_saturation": 0.45
       },
       "content_sha256": "ee60fd00805a5da64ca40f688f2a2783539b397ff705a9aa2b20c07997c8b835"
     },
@@ -138,7 +144,9 @@
       "use": "Terrain layer set \"sand\": Fine desert / beach sand (1.5 m).",
       "terrain_layer": {
         "set": "sand",
-        "size": 1024
+        "size": 1024,
+        "albedo_luminance": 0.4,
+        "max_saturation": 0.45
       },
       "content_sha256": "01fd3717ff9d1967ca104e67d0232ebadc15233066b37cdab22b22020488f1c9"
     },
